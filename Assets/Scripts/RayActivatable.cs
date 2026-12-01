@@ -45,3 +45,4 @@ public class RayActivatable : MonoBehaviour
         rend.material.color = isOn ? onColor : offColor;
     }
 }
+
