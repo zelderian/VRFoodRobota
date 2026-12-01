@@ -43,18 +43,18 @@ public static class Lab10Setup
         amb.clip = Clip("cafe_ambience.wav");
         amb.loop = true;
         amb.playOnAwake = true;
-        amb.volume = 0.35f;
+        amb.volume = 0.12f;
         amb.spatialBlend = 0f;
 
         // ---- кавомашина на прилавку
         var metal = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/M_Metal.mat");
         var machine = Box("Coffee_Machine", audioRoot, new Vector3(-3.4f, 1.24f, -2.0f), new Vector3(0.3f, 0.4f, 0.3f), metal);
-        Point(machine, Clip("coffee_machine.wav"), 0.6f, 1.5f, 12f);
+        Point(machine, Clip("coffee_machine.wav"), 0.25f, 1.5f, 12f);
 
         // ---- радіо на правій стіні біля вікна
         var wood = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/M_Wood.mat");
         var radio = Box("Radio", audioRoot, new Vector3(3.9f, 1.6f, 2.6f), new Vector3(0.15f, 0.22f, 0.4f), wood);
-        Point(radio, Clip("radio_music.wav"), 0.7f, 2f, 15f);
+        Point(radio, Clip("radio_music.wav"), 0.1f, 2f, 15f);
 
         // ---- клік вимикача на об'єктах з ЛР7
         foreach (var target in Object.FindObjectsByType<RayActivatable>(FindObjectsSortMode.None))
