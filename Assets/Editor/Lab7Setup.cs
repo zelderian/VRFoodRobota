@@ -70,13 +70,28 @@ public static class Lab7Setup
 
         var box = go.AddComponent<BoxCollider>();
         Vector3 s = go.transform.lossyScale;
-        box.center = go.transform.InverseTransformPoint(b.center);
-        box.size = new Vector3(b.size.x / s.x, b.size.y / s.y, b.size.z / s.z);
+        // Зона попадання трохи більша за модель (мін. 20 см), щоб легше навести промінь;
+        // низ колайдера лишається на столі
+        Vector3 size = Vector3.Max(b.size, Vector3.one * 0.2f);
+        Vector3 center = new Vector3(b.center.x, b.min.y + size.y / 2f, b.center.z);
+        box.center = go.transform.InverseTransformPoint(center);
+        box.size = new Vector3(size.x / s.x, size.y / s.y, size.z / s.z);
 
         var grab = go.GetComponent<XRGrabInteractable>();
         if (grab == null) grab = go.AddComponent<XRGrabInteractable>();
+        grab.colliders.Clear();
+        grab.colliders.Add(box);
         grab.movementType = XRBaseInteractable.MovementType.VelocityTracking;
         grab.throwOnDetach = true;
+
+        // Підсвічування при наведенні
+        var hl = go.GetComponent<HoverHighlight>();
+        if (hl == null)
+        {
+            hl = go.AddComponent<HoverHighlight>();
+            UnityEventTools.AddVoidPersistentListener(grab.hoverEntered, new UnityAction(hl.OnHoverEnter));
+            UnityEventTools.AddVoidPersistentListener(grab.hoverExited, new UnityAction(hl.OnHoverExit));
+        }
 
         var rb = go.GetComponent<Rigidbody>();
         rb.mass = 0.3f;
@@ -112,6 +127,11 @@ public static class Lab7Setup
         var rend = go.GetComponent<Renderer>();
         rend.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/M_Wall.mat");
         rend.shadowCastingMode = ShadowCastingMode.Off;
+
+        // Зона попадання більша за видимий об'єкт
+        var col = go.GetComponent<Collider>();
+        if (col is SphereCollider sc) sc.radius = 1.5f;      // куля 30 см -> зона ~90 см
+        if (col is BoxCollider bc) bc.size = new Vector3(1f, 2f, 1.5f);
 
         var target = go.AddComponent<RayActivatable>();
         target.targetLight = light;
