@@ -6,6 +6,7 @@ using UnityEngine.Events;
 using UnityEngine.Rendering;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Attachment;
 
 /// <summary>
 /// ЛР7: додає в сцену кафе взаємодію через XR Interaction Toolkit.
@@ -98,6 +99,12 @@ public static class Lab7Setup
         rb.useGravity = true;
         rb.isKinematic = false;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
+        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic; // не пролітає крізь стіни
+
+        // Взята здалеку страва підлітає до руки, а не висить на кінці променя
+        grab.farAttachMode = InteractableFarAttachMode.Near;
+
+        if (go.GetComponent<KeepInRoom>() == null) go.AddComponent<KeepInRoom>();
 
         if (attachPoint)
         {
