@@ -11,6 +11,9 @@ public class RayActivatable : MonoBehaviour
     [Tooltip("Лампа, яку вмикаємо/вимикаємо (може бути порожнім)")]
     public Light targetLight;
 
+    [Tooltip("ЛР10: звук кліку при активації (може бути порожнім)")]
+    public AudioSource clickSound;
+
     public Color hoverColor = new Color(0.4f, 0.8f, 1f);
     public Color onColor = new Color(1f, 0.9f, 0.5f);
     public Color offColor = new Color(0.25f, 0.25f, 0.25f);
@@ -42,7 +45,7 @@ public class RayActivatable : MonoBehaviour
     {
         isOn = !isOn;
         if (targetLight != null) targetLight.enabled = isOn;
+        if (clickSound != null) clickSound.Play();
         rend.material.color = isOn ? onColor : offColor;
     }
 }
-
