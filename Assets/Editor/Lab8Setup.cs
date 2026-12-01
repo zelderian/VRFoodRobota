@@ -31,11 +31,11 @@ public static class Lab8Setup
         if (old != null) Object.DestroyImmediate(old);
         Transform zones = new GameObject("Teleport Zones").transform;
 
-        Area("Zone_Entrance", zones, new Vector3(0f, 0, -2.6f), new Vector2(2.0f, 1.4f), zoneMat);
-        Area("Zone_Center",   zones, new Vector3(0f, 0, 1.0f),  new Vector2(1.4f, 2.4f), zoneMat);
-        Area("Zone_Counter",  zones, new Vector3(-2.4f, 0, -1f), new Vector2(1.0f, 2.0f), zoneMat);
-        Area("Zone_Window",   zones, new Vector3(0f, 0, 2.9f),  new Vector2(2.0f, 1.0f), zoneMat);
-        Area("Zone_Right",    zones, new Vector3(3f, 0, -1.5f), new Vector2(1.4f, 2.0f), zoneMat);
+        Area("Zone_Entrance", zones, new Vector3(0f, 0, -2.6f), new Vector2(2.4f, 1.6f), zoneMat);
+        Area("Zone_Center",   zones, new Vector3(0f, 0, 1.0f),  new Vector2(1.6f, 2.6f), zoneMat);
+        Area("Zone_Counter",  zones, new Vector3(-2.3f, 0, -1f), new Vector2(1.4f, 2.2f), zoneMat);
+        Area("Zone_Window",   zones, new Vector3(0f, 0, 2.8f),  new Vector2(2.4f, 1.2f), zoneMat);
+        Area("Zone_Right",    zones, new Vector3(3f, 0, -1.5f), new Vector2(1.6f, 2.4f), zoneMat);
         Anchor("Anchor_Table", zones, new Vector3(2.7f, 0, 1f), -90f, zoneMat);
 
         // ---- провайдери руху на XR Origin
@@ -96,7 +96,7 @@ public static class Lab8Setup
 
     static void Anchor(string name, Transform parent, Vector3 pos, float yaw, Material mat)
     {
-        var go = Zone(name, parent, pos, new Vector3(0.8f, 0.02f, 0.8f), mat);
+        var go = Zone(name, parent, pos, new Vector3(1.0f, 0.02f, 1.0f), mat);
         go.transform.rotation = Quaternion.Euler(0, yaw, 0);   // гравець стане обличчям до столу
         var anchor = go.AddComponent<TeleportationAnchor>();
         anchor.interactionLayers = TeleportLayer;

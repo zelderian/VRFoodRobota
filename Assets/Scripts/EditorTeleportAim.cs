@@ -28,14 +28,14 @@ public class EditorTeleportAim : MonoBehaviour
         var aim = new GameObject("Teleport Aim (Editor)").transform;
         aim.SetParent(cam.transform, false);
         aim.localPosition = new Vector3(0.15f, -0.3f, 0.1f);
-        // Дуга трохи вгору від погляду: голова рівно - ~4 м, нахил вниз - ближче (~2 м)
-        aim.localRotation = Quaternion.Euler(-15f, 0f, 0f);
+        // Дуга майже по погляду: голова рівно - ~3 м, вниз - ближче, вгору - далі
+        aim.localRotation = Quaternion.Euler(-5f, 0f, 0f);
 
         foreach (var ray in FindObjectsByType<XRRayInteractor>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             if (ray.name.Contains("Teleport"))
             {
                 ray.rayOriginTransform = aim;
-                ray.velocity = 6f;   // коротша дуга - під розмір кімнати
+                ray.velocity = 5f;   // коротша дуга - під розмір кімнати
             }
     }
 #endif
