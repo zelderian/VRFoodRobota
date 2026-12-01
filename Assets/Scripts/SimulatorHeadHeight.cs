@@ -29,9 +29,17 @@ public class SimulatorHeadHeight : MonoBehaviour
         foreach (var mb in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
         {
             string n = mb.GetType().Name;
-            if (n == "OVRCameraRig" || n == "XROrigin")
+            if (n == "OVRCameraRig")
             {
                 mb.transform.position += Vector3.up * EyeHeight;
+                break;
+            }
+            if (n == "XROrigin")
+            {
+                // Піднімаю лише Camera Offset: сам XR Origin лишається на підлозі,
+                // тому Character Controller має правильний зріст і стикається зі стінами
+                Transform offset = mb.transform.Find("Camera Offset");
+                if (offset != null) offset.localPosition += Vector3.up * EyeHeight;
                 break;
             }
         }
