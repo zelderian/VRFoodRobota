@@ -29,3 +29,7 @@
 # Meta XR / Android build output
 /[Bb]uild/
 *.apk
+
+# Runtime-generated Meta XR files
+/RuntimeActionBindings.json
+/Assets/StreamingAssets/RuntimeActionBindings.json*

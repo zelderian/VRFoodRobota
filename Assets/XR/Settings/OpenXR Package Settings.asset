@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f647cc0545697264a9878224faada6d5, type: 3}
   m_Name: MetaQuestFeature Android
   m_EditorClassIdentifier: Unity.XR.OpenXR.Features.MetaQuestSupport::UnityEngine.XR.OpenXR.Features.MetaQuestSupport.MetaQuestFeature
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta Quest Support
   version: 1.0.0
   featureIdInternal: com.unity.openxr.feature.metaquest
@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac45ba33a6cb81f468c7bf0bfcd05775, type: 3}
   m_Name: MetaHandTrackingDataSourceFeature Android
   m_EditorClassIdentifier: Oculus.VR::Meta.XR.MetaHandTrackingDataSourceFeature
-  m_enabled: 1
+  m_enabled: 0
   nameUi: Meta XR Hand Tracking Data Source
   version: 0.0.1
   featureIdInternal: com.meta.openxr.feature.handtrackingdatasource
@@ -552,7 +552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac45ba33a6cb81f468c7bf0bfcd05775, type: 3}
   m_Name: MetaHandTrackingDataSourceFeature Standalone
   m_EditorClassIdentifier: Oculus.VR::Meta.XR.MetaHandTrackingDataSourceFeature
-  m_enabled: 1
+  m_enabled: 0
   nameUi: Meta XR Hand Tracking Data Source
   version: 0.0.1
   featureIdInternal: com.meta.openxr.feature.handtrackingdatasource
@@ -1435,41 +1435,41 @@ MonoBehaviour:
   m_Name: Standalone
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
   features:
-  - {fileID: -5996581289793525392}
-  - {fileID: -7623636121518160035}
-  - {fileID: 7098854168640522035}
-  - {fileID: 6984110502453023626}
-  - {fileID: -6081379052332905319}
-  - {fileID: 6407039004434882159}
-  - {fileID: 9106832558501922961}
-  - {fileID: 3562024925958081112}
-  - {fileID: -8740857790530465346}
-  - {fileID: -3746141374128623694}
-  - {fileID: -4921387667433463022}
-  - {fileID: -6631551979797054717}
-  - {fileID: -7880119886385257881}
-  - {fileID: -8206622765123894239}
-  - {fileID: -4540824965084590852}
-  - {fileID: 5933398561470278779}
-  - {fileID: -7952423108376818181}
   - {fileID: 3160560355615085825}
-  - {fileID: 916968303864827715}
-  - {fileID: 8631909579825218161}
+  - {fileID: 7098854168640522035}
+  - {fileID: 6407039004434882159}
+  - {fileID: -2271987098147384713}
+  - {fileID: 980766319864856582}
+  - {fileID: -5011895935309408657}
+  - {fileID: -7952423108376818181}
+  - {fileID: -4921387667433463022}
   - {fileID: -4462640527060051460}
+  - {fileID: -6631551979797054717}
+  - {fileID: -8740857790530465346}
+  - {fileID: 6636790057667232560}
+  - {fileID: -7221982330468313363}
+  - {fileID: -6081379052332905319}
+  - {fileID: 916968303864827715}
+  - {fileID: -4540824965084590852}
+  - {fileID: -2182688551818752849}
+  - {fileID: 9106832558501922961}
+  - {fileID: -3746141374128623694}
   - {fileID: -6476583673701017364}
-  - {fileID: -5297705314867042054}
   - {fileID: -4269884054516881146}
   - {fileID: -6739619448425276270}
+  - {fileID: -2315244544156462635}
   - {fileID: -5612137808401870455}
   - {fileID: -3685336021493879512}
-  - {fileID: 980766319864856582}
-  - {fileID: -2271987098147384713}
-  - {fileID: -2315244544156462635}
-  - {fileID: -5011895935309408657}
+  - {fileID: 8631909579825218161}
+  - {fileID: 5933398561470278779}
+  - {fileID: -7623636121518160035}
+  - {fileID: 6984110502453023626}
+  - {fileID: -5297705314867042054}
+  - {fileID: -8206622765123894239}
+  - {fileID: -5996581289793525392}
+  - {fileID: -7880119886385257881}
+  - {fileID: 3562024925958081112}
   - {fileID: 963082340284885369}
-  - {fileID: -2182688551818752849}
-  - {fileID: -7221982330468313363}
-  - {fileID: 6636790057667232560}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0

@@ -1,14 +1,15 @@
 using UnityEngine;
 
 /// <summary>
-/// ЛР7: страва, яку можна брати.
+/// Страва, яку можна брати.
 ///  - тіло гравця (Character Controller) не штовхає її під час ходьби;
-///  - якщо страва вилетіла за межі кафе, вона повертається на своє місце.
+///  - якщо страва вилетіла за межі кафе (зали чи кухні), вона повертається на своє місце.
 /// </summary>
 public class KeepInRoom : MonoBehaviour
 {
-    public float minY = -1f;          // нижче підлоги - значить випала
-    public float maxDistance = 6f;    // далі від центру кафе - вилетіла крізь стіну
+    [SerializeField] float minY = -1f;                                // нижче підлоги - значить випала
+    [SerializeField] Vector2 minXZ = new Vector2(-4.5f, -4f);        // межі зали й кухні
+    [SerializeField] Vector2 maxXZ = new Vector2(10.6f, 4f);
 
     Vector3 startPos;
     Quaternion startRot;
@@ -29,7 +30,8 @@ public class KeepInRoom : MonoBehaviour
     void Update()
     {
         Vector3 p = transform.position;
-        if (p.y < minY || new Vector2(p.x, p.z).magnitude > maxDistance)
+        bool outside = p.x < minXZ.x || p.x > maxXZ.x || p.z < minXZ.y || p.z > maxXZ.y;
+        if (p.y < minY || outside)
         {
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;

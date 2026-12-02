@@ -9,8 +9,8 @@ public static class VRCafeSetup
 {
     const string ScenePath = "Assets/Scenes/VRCafe.unity";
     const string Mats = "Assets/Materials/";
-    const string FoodPack = "Assets/ThirdParty/Free Hyper Casual Street Food Pack/";
-    const string PizzaPack = "Assets/ThirdParty/Pizza/";
+    const string FoodPack = "Assets/Models/Free Hyper Casual Street Food Pack/";
+    const string PizzaPack = "Assets/Models/Pizza/";
     const string MetaPrefabs = "Packages/com.meta.xr.sdk.core/Prefabs/";
 
     [MenuItem("Lab 6/1. Перемкнути платформу на Android")]
