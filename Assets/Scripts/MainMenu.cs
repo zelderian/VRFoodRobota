@@ -45,9 +45,6 @@ public class MainMenu : MonoBehaviour
         menuPanel.SetActive(true);
     }
 
-    // "Вихід": закриває застосунок. Працює лише в білді на Quest -
-    // у редакторі застосунок - це сам Unity, тому Application.Quit() ігнорується,
-    // і для перевірки просто зупиняємо Play Mode.
     public void Quit()
     {
         Debug.Log("Вихід із застосунку");
