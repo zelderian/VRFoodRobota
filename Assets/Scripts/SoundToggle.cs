@@ -2,13 +2,13 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// ЛР11: кнопка "Звук" у головному меню - вмикає/вимикає фон кафе, радіо
-/// і кавомашину (об'єкт Audio). Кліки кнопок лишаються, щоб був фідбек.
+/// Кнопка "Звук" у головному меню: вмикає/вимикає фон кафе, радіо, кавомашину
+/// і фритюрницю на кухні. Кліки кнопок і звуки страв лишаються, щоб був фідбек.
 /// </summary>
 public class SoundToggle : MonoBehaviour
 {
-    public GameObject audioRoot;   // Audio: амбієнт і точкові джерела
-    public Text label;             // напис на кнопці
+    [SerializeField] AudioSource[] sources;   // фонові й точкові джерела обох приміщень
+    [SerializeField] Text label;              // напис на кнопці
 
     bool muted;
 
@@ -20,8 +20,8 @@ public class SoundToggle : MonoBehaviour
     public void Toggle()
     {
         muted = !muted;
-        foreach (var src in audioRoot.GetComponentsInChildren<AudioSource>(true))
-            src.mute = muted;
+        foreach (var src in sources)
+            if (src != null) src.mute = muted;
         UpdateLabel();
     }
 

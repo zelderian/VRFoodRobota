@@ -62,8 +62,6 @@ public static class Lab11Setup
         Button soundBtn = MakeButton("Button_Sound", buttons, "Звук: увімк", new Vector2(0, -90), sound);
         Button exit = MakeButton("Button_Exit", buttons, "Вихід", new Vector2(0, -185), sound);
         var soundToggle = menu.gameObject.AddComponent<SoundToggle>();
-        soundToggle.audioRoot = GameObject.Find("Audio");
-        soundToggle.label = soundBtn.GetComponentInChildren<Text>();
         UnityEventTools.AddVoidPersistentListener(soundBtn.onClick, new UnityAction(soundToggle.Toggle));
         UnityEventTools.AddVoidPersistentListener(start.onClick, new UnityAction(menuUi.StartTour));
         UnityEventTools.AddVoidPersistentListener(info.onClick, new UnityAction(menuUi.ShowInfo));

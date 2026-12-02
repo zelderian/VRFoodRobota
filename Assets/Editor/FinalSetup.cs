@@ -229,6 +229,30 @@ public static class FinalSetup
         Debug.Log("Final: налаштування проєкту застосовано");
     }
 
+    // ============================================================ 4. Кнопка "Звук"
+    [MenuItem("Final/4. Кнопка звуку: всі приміщення")]
+    public static void SoundButton()
+    {
+        var scene = EditorSceneManager.OpenScene(ScenePath);
+        var toggle = Object.FindAnyObjectByType<SoundToggle>(FindObjectsInactive.Include);
+        var looping = new List<AudioSource>();
+        foreach (var src in Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (src.loop) looping.Add(src);   // фон і точкові джерела; кліки - не петлі
+
+        var so = new SerializedObject(toggle);
+        var arr = so.FindProperty("sources");
+        arr.arraySize = looping.Count;
+        for (int i = 0; i < looping.Count; i++)
+            arr.GetArrayElementAtIndex(i).objectReferenceValue = looping[i];
+        so.FindProperty("label").objectReferenceValue =
+            GameObject.Find("Button_Sound").GetComponentInChildren<Text>();
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("Final: кнопка звуку керує " + looping.Count + " джерелами");
+    }
+
     // ============================================================ 3. Збірка
     [MenuItem("Final/3. Зібрати APK")]
     public static void BuildApk()

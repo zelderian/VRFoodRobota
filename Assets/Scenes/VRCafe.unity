@@ -8599,7 +8599,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c360cfe4eff08b04795b6d0250a6b8c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundToggle
-  audioRoot: {fileID: 1454720600}
+  sources:
+  - {fileID: 277777432}
+  - {fileID: 485665654}
+  - {fileID: 1391623772}
+  - {fileID: 1611245878}
   label: {fileID: 1678260862}
 --- !u!82 &1580995794
 AudioSource:
